@@ -1,0 +1,205 @@
+/**
+ * index.css — Global JARVIS theme and design system.
+ *
+ * This stylesheet establishes the Iron Man J.A.R.V.I.S. aesthetic:
+ * - Dark navy backgrounds with translucent cards
+ * - Cyan (#00d4ff) as the primary accent color
+ * - Holographic glow effects on borders and shadows
+ * - Scan-line overlay for the retro-futuristic feel
+ * - JetBrains Mono for data/code, Inter for UI text
+ *
+ * ## Design Tokens (CSS Custom Properties)
+ *
+ * All colors, fonts, and sizes are defined as CSS variables in :root.
+ * Components reference these variables so the theme can be changed
+ * from a single location.
+ *
+ * ## Sections
+ *
+ * 1. Font imports (Google Fonts)
+ * 2. CSS Custom Properties (:root variables)
+ * 3. Reset styles (box-sizing, margin, overflow)
+ * 4. Base body styles
+ * 5. Custom scrollbar styling
+ * 6. Utility classes (.mono, .glow-text)
+ * 7. Scan-line overlay effect (.scanline)
+ * 8. Animation keyframes
+ */
+
+/* =============================================================================
+   1. Font Imports
+   - Inter: Clean sans-serif for UI text (labels, buttons)
+   - JetBrains Mono: Monospace for data, code, and HUD elements
+   ============================================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* =============================================================================
+   2. CSS Custom Properties (Design Tokens)
+   All theme values in one place for easy modification.
+   ============================================================================= */
+:root {
+  /* --- Backgrounds --- */
+  --bg-primary: #0a0e17;                    /* Main background — very dark navy */
+  --bg-secondary: #0d1420;                  /* StatusBar, panels — slightly lighter */
+  --bg-card: rgba(10, 20, 40, 0.85);       /* Card background — translucent dark blue */
+  --bg-card-hover: rgba(15, 30, 55, 0.9);  /* Card hover state */
+
+  /* --- Accent Colors --- */
+  --accent-cyan: #00d4ff;     /* Primary accent — used for borders, highlights, title */
+  --accent-blue: #1a5fff;     /* Secondary accent — tool execution, links */
+  --accent-green: #00ff88;    /* Success — connected, completed */
+  --accent-orange: #ff6b35;   /* Warning — not currently used */
+  --accent-red: #ff3366;      /* Error — disconnected, agent errors */
+  --accent-purple: #a855f7;   /* Assistant — AI model output events */
+  --accent-yellow: #fbbf24;   /* Caution — connecting, approval requests */
+
+  /* --- Text Colors --- */
+  --text-primary: #e0e8f0;    /* Main text — light gray-blue */
+  --text-secondary: #8899aa;  /* Supporting text — medium gray */
+  --text-dim: #5a6a7a;        /* Muted text — labels, timestamps, placeholders */
+
+  /* --- Effects --- */
+  --glow-cyan: 0 0 15px rgba(0, 212, 255, 0.3);    /* Cyan box-shadow glow */
+  --glow-green: 0 0 15px rgba(0, 255, 136, 0.3);   /* Green box-shadow glow */
+  --glow-red: 0 0 15px rgba(255, 51, 102, 0.3);    /* Red box-shadow glow */
+  --border-glow: 1px solid rgba(0, 212, 255, 0.2);  /* Standard glowing border */
+
+  /* --- Typography --- */
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+  --font-ui: 'Inter', 'Segoe UI', system-ui, sans-serif;
+
+  /* --- Layout Sizing --- */
+  --statusbar-height: 48px;   /* Top status bar height */
+  --sidebar-width: 220px;     /* Reserved for future left sidebar */
+  --feed-width: 320px;        /* Right-side activity feed width */
+  --panel-height: 280px;      /* Bottom agent detail panel height */
+}
+
+/* =============================================================================
+   3. Reset Styles
+   Normalize box-sizing and remove default margins/padding.
+   ============================================================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Fill the viewport completely — no scrolling on the outer shell */
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+}
+
+/* =============================================================================
+   4. Base Body Styles
+   ============================================================================= */
+body {
+  font-family: var(--font-ui);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;   /* Smoother text on macOS/Windows */
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* =============================================================================
+   5. Custom Scrollbar Styling
+   Thin cyan scrollbars that match the JARVIS theme.
+   Only affects WebKit-based browsers (Chrome, Edge, Safari).
+   ============================================================================= */
+::-webkit-scrollbar {
+  width: 6px;                /* Thin scrollbar */
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;   /* Invisible track */
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.2);   /* Faint cyan thumb */
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.4);   /* Brighter on hover */
+}
+
+/* =============================================================================
+   6. Utility Classes
+   Reusable helper classes for common styling patterns.
+   ============================================================================= */
+
+/* Apply monospace font (for inline code-like elements) */
+.mono {
+  font-family: var(--font-mono);
+}
+
+/* Add cyan text glow effect */
+.glow-text {
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.5);
+}
+
+/* =============================================================================
+   7. Scan-line Overlay
+   Creates subtle horizontal lines across the entire dashboard, mimicking
+   the CRT / holographic display effect from Iron Man's JARVIS UI.
+
+   Applied via className="scanline" on the Layout shell div.
+   Uses a ::after pseudo-element so it overlays all content.
+   pointer-events: none ensures clicks pass through to elements below.
+   ============================================================================= */
+.scanline {
+  position: relative;
+}
+
+.scanline::after {
+  content: '';
+  position: absolute;
+  inset: 0;                 /* Cover entire parent */
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 212, 255, 0.015) 2px,   /* Very faint cyan lines */
+    rgba(0, 212, 255, 0.015) 4px
+  );
+  pointer-events: none;     /* Don't block clicks */
+  z-index: 1000;            /* Above all content */
+}
+
+/* =============================================================================
+   8. Animation Keyframes
+   Used by components for entrance effects, status indicators, and glow effects.
+   ============================================================================= */
+
+/* Simple opacity pulse (generic, not currently used directly) */
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* PulseRing animation — expanding/contracting ring around status dots */
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 0.4; }
+  100% { transform: scale(1); opacity: 0.8; }
+}
+
+/* Activity feed event card entrance — slides down with fade */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Agent panel entrance — slides up from below with fade */
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Empty state pulsing glow — breathing glow on the "awaiting agents" circle */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 5px rgba(0, 212, 255, 0.2); }
+  50% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.4); }
+}
